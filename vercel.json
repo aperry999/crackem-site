@@ -1,8 +1,30 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/reviox_privacy_policy/", "destination": "/reviox_privacy_policy", "permanent": true },
-    { "source": "/removedata/", "destination": "/removedata", "permanent": true },
-    { "source": "/privacy", "destination": "/reviox_privacy_policy", "permanent": true }
+    {
+      "source": "/reviox_privacy_policy/",
+      "destination": "/reviox_privacy_policy",
+      "permanent": true
+    },
+    {
+      "source": "/removedata/",
+      "destination": "/removedata",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/reviox_privacy_policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/tos",
+      "destination": "/terms",
+      "permanent": true
+    }
   ]
 }
