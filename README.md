@@ -19,6 +19,14 @@ How it works:
 
 The link is signed, so nothing is stored. Spam protection is a hidden honeypot field, plus Cloudflare Turnstile once its keys are set.
 
+## Brewery feature feedback (`/preview`)
+
+A page for brewery owners showing five features in development, each with a slot for a short vertical video and three reaction buttons. It isn't linked from the site and tells search engines not to index it; send the link directly.
+
+When an owner presses "Send my feedback", `api/brewery-feedback.js` emails their answers to `FEEDBACK_EMAIL` (defaults to `aperry@crackem.beer`). If they left an email address, replying to that message goes to them. It uses the same SendGrid settings as the data removal form, plus the same hidden honeypot field.
+
+To add a video, put the .mp4 in the repo (for example `videos/last-call.mp4`) and set that feature's `video` field near the top of the script in `preview.html` to `"/videos/last-call.mp4"`.
+
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
 | Name | Required | Value |
@@ -27,6 +35,7 @@ The link is signed, so nothing is stored. Spam protection is a hidden honeypot f
 | `FROM_EMAIL` | yes | A sender verified in SendGrid, e.g. `noreply@crackem.beer` |
 | `REMOVEDATA_SECRET` | yes | Any random string of 32+ characters (signs the confirmation links) |
 | `SUPPORT_EMAIL` | no | Where confirmed requests go. Defaults to `support@crackem.beer` |
+| `FEEDBACK_EMAIL` | no | Where `/preview` feedback goes. Defaults to `aperry@crackem.beer` |
 | `SITE_URL` | no | e.g. `https://crackem.us`. Defaults to the host the request came in on |
 | `TURNSTILE_SECRET_KEY` | no | Cloudflare Turnstile secret. When set, also put the site key in `TURNSTILE_SITE_KEY` near the bottom of `removedata.html` |
 

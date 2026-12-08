@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we're building for breweries | Crackem</title>
+<meta name="description" content="A look at five features we're building into the next version of Crackem. Tell us if they'd work at your brewery.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --card: #ffffff;
+    --ink: #231a12;
+    --muted: #6b5d50;
+    --line: #e8dfd2;
+    --amber: #e08a1e;
+    --amber-dark: #b86a0c;
+    --amber-soft: #fdf0dc;
+    --yes: #2f7d4f;
+    --yes-soft: #e3f3e9;
+    --maybe: #a26a00;
+    --maybe-soft: #fbf0d6;
+    --no: #8a3b2f;
+    --no-soft: #f6e3df;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", Inter, sans-serif;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header.top {
+    padding: 22px 0;
+  }
+  .brand {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand span { color: var(--amber); }
+
+  /* Hero */
+  .hero { padding: 36px 0 56px; }
+  .tag {
+    display: inline-block;
+    background: var(--amber-soft);
+    color: var(--amber-dark);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 56ch;
+    margin: 20px 0 0;
+  }
+  .hero .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .hero .jump a {
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .hero .jump a:hover { border-color: var(--amber); }
+
+  /* Features */
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    scroll-margin-top: 20px;
+  }
+  @media (min-width: 760px) {
+    .feature {
+      grid-template-columns: 260px 1fr;
+      padding: 32px;
+      gap: 36px;
+      align-items: start;
+    }
+  }
+  .video-slot {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #2b2119;
+    position: relative;
+  }
+  .video-slot video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #d9c9b5;
+    text-align: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(224,138,30,0.35), transparent 55%),
+      radial-gradient(circle at 80% 85%, rgba(224,138,30,0.2), transparent 50%),
+      #2b2119;
+  }
+  .video-placeholder .play {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-placeholder .play::after {
+    content: "";
+    border-left: 16px solid rgba(255,255,255,0.75);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .video-placeholder small { font-size: 13px; opacity: 0.8; }
+
+  .num {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    color: var(--amber);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .feature h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .feature .what { margin: 0 0 18px; }
+  .benefit {
+    background: var(--amber-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+  }
+  .benefit strong {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--amber-dark);
+    margin-bottom: 4px;
+  }
+  .benefit p { margin: 0; }
+
+  .react-label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .reactions button {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .reactions button:hover { border-color: var(--muted); }
+  .reactions button[data-value="yes"][aria-pressed="true"] {
+    background: var(--yes-soft); border-color: var(--yes); color: var(--yes);
+  }
+  .reactions button[data-value="maybe"][aria-pressed="true"] {
+    background: var(--maybe-soft); border-color: var(--maybe); color: var(--maybe);
+  }
+  .reactions button[data-value="no"][aria-pressed="true"] {
+    background: var(--no-soft); border-color: var(--no); color: var(--no);
+  }
+
+  /* Feedback form */
+  .feedback {
+    background: var(--ink);
+    color: #f6efe5;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    margin: 40px 0 24px;
+  }
+  @media (min-width: 760px) { .feedback { padding: 44px; } }
+  .feedback h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .feedback > p { color: #cbbcab; margin: 12px 0 26px; max-width: 54ch; }
+  .summary {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 26px;
+    font-size: 15px;
+  }
+  .summary div {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 6px 0;
+  }
+  .summary .pick { font-weight: 600; }
+  .summary .pick.yes { color: #7fd6a0; }
+  .summary .pick.maybe { color: #f0c46a; }
+  .summary .pick.no { color: #e8998d; }
+  .summary .pick.none { color: #8d7f72; font-weight: 400; }
+
+  .fields {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .fields { grid-template-columns: 1fr 1fr; }
+    .fields .full { grid-column: 1 / -1; }
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #e9dccb;
+  }
+  label .opt { font-weight: 400; color: #a8998a; }
+  input, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #4a3d31;
+    background: #31261d;
+    color: #fff;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  .submit {
+    margin-top: 22px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    background: var(--amber);
+    color: #1d130a;
+    border: 0;
+    padding: 14px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .submit:hover { background: #f0992b; }
+  .submit:disabled { opacity: 0.6; cursor: wait; }
+  .form-error { color: #f3a394; margin-top: 12px; font-size: 15px; min-height: 1em; }
+
+  .thanks { display: none; text-align: center; padding: 20px 0; }
+  .thanks h2 { margin-bottom: 12px; }
+  .thanks p { color: #cbbcab; margin: 0 auto; max-width: 44ch; }
+
+  footer {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 20px 0 48px;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://crackem.us">crack<span>em</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="tag">In development</div>
+    <h1>What we're building for breweries</h1>
+    <p>We're working on the next version of Crackem, and before we finish it we want to hear from the people who run taprooms. Watch the short video for each feature and tap whether you'd use it. It takes about five minutes.</p>
+    <nav class="jump" id="jump"></nav>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="features"></div>
+
+  <section class="feedback" id="feedback">
+    <form id="feedback-form" novalidate>
+      <h2>Tell us what you think</h2>
+      <p>Here's what you picked. Add anything you want us to know, including what would make one of these work better for your place.</p>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="fields">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="brewery">Brewery</label>
+          <input id="brewery" name="brewery" autocomplete="organization" required>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" name="city" autocomplete="address-level2">
+        </div>
+        <div>
+          <label for="contact">Email or phone <span class="opt">(optional)</span></label>
+          <input id="contact" name="contact" autocomplete="email">
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="full">
+          <label for="comments">Comments <span class="opt">(optional)</span></label>
+          <textarea id="comments" name="comments" placeholder="What would you change? What's missing? What would you pay for?"></textarea>
+        </div>
+      </div>
+
+      <button class="submit" type="submit" id="submit-btn">Send my feedback</button>
+      <div class="form-error" id="form-error" role="alert"></div>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <h2>Thanks, we got it</h2>
+      <p>Your feedback goes straight into what we build next. We'll reach out as these features get closer to launch.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Crackem is operated by Reviox LLC, Orlando, FL · <a href="mailto:support@crackem.beer">support@crackem.beer</a>
+  </div>
+</footer>
+
+<script>
+/* =============================================================
+   EDIT HERE
+   - FORM_ENDPOINT: URL that accepts a JSON POST (your own API route,
+     Formspree, Zapier/Make webhook, etc.). Leave "" to fall back to
+     opening an email to FALLBACK_EMAIL with the responses filled in.
+   - Each feature's `video`: path or URL to a vertical .mp4
+     (e.g. "/videos/last-call.mp4"). Leave "" to show the placeholder.
+   - `poster`: optional still image shown before the video plays.
+   ============================================================= */
+const FORM_ENDPOINT = "/api/brewery-feedback";
+const FALLBACK_EMAIL = "aperry@crackem.beer";
+
+const FEATURES = [
+  {
+    id: "return-visit-rewards",
+    title: "Return visit rewards",
+    video: "",
+    poster: "",
+    what: "Customers earn points every time they check in at your taproom. You decide when those points unlock a reward, like a free pour on the third visit or a pint glass on the tenth. We'll suggest a setup that fits a taproom like yours, and you can change it any time.",
+    benefit: "Getting someone in the door once is the easy part. The second and third visits are where regulars come from, and this gives people a reason to come back to your place specifically."
+  },
+  {
+    id: "last-call",
+    title: "Last Call",
+    video: "",
+    poster: "",
+    what: "A monthly prize drawing the app runs for you. Customers get a ticket each day they check in, and one ticket is drawn every morning for everyone to see. On the last day of the month, tickets get knocked out one at a time until one is left. You or a sponsor put up the prize. You can play the finale on your TV.",
+    benefit: "People who stop by once a month now have a reason to show up more often. Nobody has to buy anything to enter, and your staff doesn't have to run a thing."
+  },
+  {
+    id: "anytime-trivia",
+    title: "Anytime trivia",
+    video: "",
+    poster: "",
+    what: "Customers can play a quick round of trivia on their phone whenever they're checked in at your taproom. There's a new theme and a fresh set of questions every week. It's separate from any trivia night you already host.",
+    benefit: "It gives people something to do between pours and a reason to order one more. Slow afternoons get a little life without you planning anything."
+  },
+  {
+    id: "kids-mode",
+    title: "Kids mode",
+    video: "",
+    poster: "",
+    what: "A game for kids that only works while the family is at your brewery. It runs on the parent's phone, so there's nothing for you to set up or hand out.",
+    benefit: "When the kids are happy, parents stay longer. Families looking for somewhere to go will pick the place where they know the kids have something to do."
+  },
+  {
+    id: "event-promotion",
+    title: "Event promotion",
+    video: "",
+    poster: "",
+    what: "Keep posting your events on Instagram like you already do. Crackem reads those posts and shows your events to people nearby who are deciding where to go next.",
+    benefit: "Most brewery visits aren't planned ahead. This puts your food truck, release or music night in front of people right when they're making that call, and you don't have to post anywhere new."
+  }
+];
+
+/* ============================================================= */
+
+const picks = {};
+const featuresEl = document.getElementById("features");
+const jumpEl = document.getElementById("jump");
+const summaryEl = document.getElementById("summary");
+const REACTIONS = [
+  { value: "yes", label: "I'd use this" },
+  { value: "maybe", label: "Maybe" },
+  { value: "no", label: "Not for us" }
+];
+const LABELS = { yes: "I'd use this", maybe: "Maybe", no: "Not for us" };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+FEATURES.forEach((f, i) => {
+  const videoHtml = f.video
+    ? `<video controls playsinline preload="metadata" src="${esc(f.video)}"${f.poster ? ` poster="${esc(f.poster)}"` : ""}></video>`
+    : `<div class="video-placeholder"><div class="play"></div><div>Video coming soon</div><small>${esc(f.title)}</small></div>`;
+
+  const card = document.createElement("article");
+  card.className = "feature";
+  card.id = f.id;
+  card.innerHTML = `
+    <div class="video-slot">${videoHtml}</div>
+    <div>
+      <div class="num">0${i + 1}</div>
+      <h2>${esc(f.title)}</h2>
+      <p class="what">${esc(f.what)}</p>
+      <div class="benefit">
+        <strong>What it does for you</strong>
+        <p>${esc(f.benefit)}</p>
+      </div>
+      <div class="react-label">Would this work at your brewery?</div>
+      <div class="reactions" role="group" aria-label="Your reaction to ${esc(f.title)}">
+        ${REACTIONS.map(r => `<button type="button" data-feature="${f.id}" data-value="${r.value}" aria-pressed="false">${r.label}</button>`).join("")}
+      </div>
+    </div>`;
+  featuresEl.appendChild(card);
+
+  const a = document.createElement("a");
+  a.href = `#${f.id}`;
+  a.textContent = f.title;
+  jumpEl.appendChild(a);
+});
+
+featuresEl.addEventListener("click", e => {
+  const btn = e.target.closest(".reactions button");
+  if (!btn) return;
+  const { feature, value } = btn.dataset;
+  const already = picks[feature] === value;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  if (already) {
+    delete picks[feature];
+  } else {
+    picks[feature] = value;
+    btn.setAttribute("aria-pressed", "true");
+  }
+  renderSummary();
+});
+
+function renderSummary() {
+  summaryEl.innerHTML = FEATURES.map(f => {
+    const v = picks[f.id];
+    return `<div><span>${esc(f.title)}</span><span class="pick ${v || "none"}">${v ? LABELS[v] : "No answer"}</span></div>`;
+  }).join("");
+}
+renderSummary();
+
+const form = document.getElementById("feedback-form");
+const errorEl = document.getElementById("form-error");
+const submitBtn = document.getElementById("submit-btn");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  errorEl.textContent = "";
+  const data = Object.fromEntries(new FormData(form).entries());
+  if (!data.name.trim() || !data.brewery.trim()) {
+    errorEl.textContent = "Please add your name and your brewery's name.";
+    return;
+  }
+  if (Object.keys(picks).length === 0 && !data.comments.trim()) {
+    errorEl.textContent = "Tap a reaction on at least one feature, or leave a comment.";
+    return;
+  }
+
+  const payload = {
+    ...data,
+    reactions: Object.fromEntries(FEATURES.map(f => [f.title, picks[f.id] ? LABELS[picks[f.id]] : "No answer"])),
+    submitted_at: new Date().toISOString(),
+    page: location.href
+  };
+
+  if (!FORM_ENDPOINT) {
+    const lines = [
+      `Name: ${payload.name}`,
+      `Brewery: ${payload.brewery}`,
+      `City: ${payload.city || ""}`,
+      `Contact: ${payload.contact || ""}`,
+      "",
+      ...Object.entries(payload.reactions).map(([k, v]) => `${k}: ${v}`),
+      "",
+      "Comments:",
+      payload.comments || ""
+    ];
+    const subject = `Feature feedback from ${payload.brewery}`;
+    window.location.href = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    showThanks();
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(out.error || "");
+    showThanks();
+  } catch (err) {
+    errorEl.textContent = err.message || ("Something went wrong sending that. Please try again, or email " + FALLBACK_EMAIL + ".");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send my feedback";
+  }
+});
+
+function showThanks() {
+  form.style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+}
+</script>
+</body>
+</html>
