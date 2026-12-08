@@ -25,6 +25,11 @@
       "source": "/tos",
       "destination": "/terms",
       "permanent": true
+    },
+    {
+      "source": "/preview/",
+      "destination": "/preview",
+      "permanent": true
     }
   ]
 }
