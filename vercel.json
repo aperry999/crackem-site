@@ -30,6 +30,11 @@
       "source": "/preview/",
       "destination": "/preview",
       "permanent": true
+    },
+    {
+      "source": "/dont-crack/",
+      "destination": "/dont-crack",
+      "permanent": true
     }
   ]
 }
