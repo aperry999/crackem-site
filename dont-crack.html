@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Crack: a bluffing game for slow nights | Crackem</title>
+<meta name="description" content="A phone-based bluffing game that fills your taproom on a slow weeknight. Tell us if you'd host one.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6ef;
+    --card: #ffffff;
+    --ink: #231a12;
+    --muted: #6b5d50;
+    --line: #e8dfd2;
+    --amber: #e08a1e;
+    --amber-dark: #b86a0c;
+    --amber-soft: #fdf0dc;
+    --yes: #2f7d4f;
+    --yes-soft: #e3f3e9;
+    --maybe: #a26a00;
+    --maybe-soft: #fbf0d6;
+    --no: #8a3b2f;
+    --no-soft: #f6e3df;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; line-height: 1.1; margin: 0; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { padding: 22px 0; }
+  .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--amber); }
+
+  .hero { padding: 28px 0 32px; }
+  .tag { display: inline-block; background: var(--amber-soft); color: var(--amber-dark); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 76px); font-weight: 800; letter-spacing: -0.035em; }
+  .hero p { color: var(--muted); font-size: 20px; max-width: 52ch; margin: 18px 0 0; }
+
+  /* Video */
+  .video-slot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #2b2119;
+    position: relative;
+    margin-bottom: 56px;
+  }
+  .video-slot video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .video-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    color: #d9c9b5; text-align: center; padding: 20px;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(224,138,30,0.35), transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(224,138,30,0.2), transparent 45%),
+      #2b2119;
+  }
+  .video-placeholder .play { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; }
+  .video-placeholder .play::after { content: ""; border-left: 20px solid rgba(255,255,255,0.75); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+
+  section.block { margin-bottom: 56px; }
+  .eyebrow { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--amber); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  section.block h2 { font-size: clamp(30px, 4.5vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .prose p { margin: 0 0 16px; max-width: 62ch; }
+
+  .rounds { display: grid; gap: 12px; margin: 26px 0 0; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .rounds { grid-template-columns: repeat(3, 1fr); } }
+  .round { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .round .n { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .round h3 { font-size: 21px; margin: 4px 0 8px; }
+  .round p { margin: 0; font-size: 15px; color: var(--muted); }
+
+  .benefits { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .benefits { grid-template-columns: 1fr 1fr; } }
+  .benefit { background: var(--amber-soft); border-radius: 14px; padding: 20px; }
+  .benefit h3 { font-size: 20px; margin-bottom: 6px; }
+  .benefit p { margin: 0; font-size: 16px; }
+
+  /* Feedback */
+  .feedback { background: var(--ink); color: #f6efe5; border-radius: var(--radius); padding: 32px 24px; margin: 0 0 24px; }
+  @media (min-width: 760px) { .feedback { padding: 44px; } }
+  .feedback h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
+  .feedback > form > p { color: #cbbcab; margin: 12px 0 26px; max-width: 54ch; }
+  .q { margin-bottom: 24px; }
+  .q-label { font-weight: 600; margin-bottom: 10px; }
+  .q-label .opt { font-weight: 400; color: #a8998a; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    font: inherit; font-size: 15px; font-weight: 600;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1.5px solid #4a3d31; background: #31261d; color: #f6efe5;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .chips button:hover { border-color: #8d7f72; }
+  .chips button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1d130a; }
+  .chips.host button[data-value="yes"][aria-pressed="true"] { background: #7fd6a0; border-color: #7fd6a0; }
+  .chips.host button[data-value="no"][aria-pressed="true"] { background: #e8998d; border-color: #e8998d; }
+
+  .fields { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .fields { grid-template-columns: 1fr 1fr; } .fields .full { grid-column: 1 / -1; } }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #e9dccb; }
+  label .opt { font-weight: 400; color: #a8998a; }
+  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #4a3d31; background: #31261d; color: #fff; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber); }
+  textarea { min-height: 120px; resize: vertical; }
+  .submit { margin-top: 22px; font: inherit; font-weight: 700; font-size: 17px; background: var(--amber); color: #1d130a; border: 0; padding: 14px 28px; border-radius: 999px; cursor: pointer; }
+  .submit:hover { background: #f0992b; }
+  .submit:disabled { opacity: 0.6; cursor: wait; }
+  .form-error { color: #f3a394; margin-top: 12px; font-size: 15px; min-height: 1em; }
+  .thanks { display: none; text-align: center; padding: 20px 0; }
+  .thanks h2 { margin-bottom: 12px; }
+  .thanks p { color: #cbbcab; margin: 0 auto; max-width: 44ch; }
+
+  footer { color: var(--muted); font-size: 14px; padding: 20px 0 48px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap"><a class="brand" href="https://crackem.us">crack<span>em</span></a></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="tag">In development</div>
+    <h1>Don't Crack</h1>
+    <p>A bluffing game that fills your taproom on a slow weeknight. Everyone plays on their own phone, and the app runs the whole night for you.</p>
+  </section>
+
+  <!-- VIDEO: set VIDEO_SRC near the bottom of this file, e.g. "/videos/dont_crack.mp4" -->
+  <div class="video-slot" id="video-slot">
+    <div class="video-placeholder"><div class="play"></div><div>Video coming soon</div></div>
+  </div>
+
+  <section class="block prose">
+    <div class="eyebrow">How it plays</div>
+    <h2>Spot the truth, sell your lie</h2>
+    <p>Every phone in the room shows the same odd question, one where the true answer sounds made up. Each player types a fake answer they think will fool everyone else. Then all the answers get shuffled together and people vote on which one is real.</p>
+    <p>You score for picking the real answer, and you score again for every person who falls for your fake. The reveal is where the room gets loud.</p>
+    <p>A night runs about 70 minutes at a set start time, with two short breaks. Points go up each round, so people who show up late still have a shot.</p>
+    <div class="rounds">
+      <div class="round"><div class="n">Round 1</div><h3>Weird but true</h3><p>Odd facts from around the world.</p></div>
+      <div class="round"><div class="n">Round 2</div><h3>Close to home</h3><p>Strange facts about your city, plus a couple you send us about your brewery.</p></div>
+      <div class="round"><div class="n">Round 3</div><h3>The room</h3><p>Questions about the players themselves, like "What was Maria's first concert?"</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">For your brewery</div>
+    <h2>What it does for you</h2>
+    <div class="benefits">
+      <div class="benefit">
+        <h3>A reason to come out on a slow night</h3>
+        <p>A set start time gets people in the door on a Tuesday. The game keeps them in their seats for the full hour, and they keep ordering during it.</p>
+      </div>
+      <div class="benefit">
+        <h3>Nothing for your staff to run</h3>
+        <p>There's no host to hire and no questions to write. A TV is optional. If something needs a pause or an answer needs to come down, staff handle it with one tap on a phone.</p>
+      </div>
+      <div class="benefit">
+        <h3>Your winner promotes you</h3>
+        <p>The night's winner gets a short video with your logo and their best lie, ready to share to Instagram Reels. They post it to their own followers and tag you.</p>
+      </div>
+      <div class="benefit">
+        <h3>Your brewery is part of the game</h3>
+        <p>Round two uses facts about your place. During breaks, every phone shows your promo, like tonight's special or the next release.</p>
+      </div>
+      <div class="benefit">
+        <h3>Small crowd or packed house</h3>
+        <p>It works with three players and with sixty. Family mode keeps questions and answers clean when kids are in the room.</p>
+      </div>
+      <div class="benefit">
+        <h3>Easy for guests to join</h3>
+        <p>People join from the Crackem app as soon as they check in, free to play. Your night shows up as an event in the app, and past players get a reminder that day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feedback" id="feedback">
+    <form id="feedback-form" novalidate>
+      <h2>Would this work at your place?</h2>
+      <p>We're still building Don't Crack and want your honest take. It takes about a minute.</p>
+
+      <div class="q">
+        <div class="q-label">Would you host a Don't Crack night?</div>
+        <div class="chips host" data-q="host" data-single>
+          <button type="button" data-value="yes" aria-pressed="false">I'd host it</button>
+          <button type="button" data-value="maybe" aria-pressed="false">Maybe</button>
+          <button type="button" data-value="no" aria-pressed="false">Not for us</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">Which nights are slowest for you? <span class="opt">(pick any)</span></div>
+        <div class="chips" data-q="slowNights">
+          <button type="button" data-value="Monday" aria-pressed="false">Mon</button>
+          <button type="button" data-value="Tuesday" aria-pressed="false">Tue</button>
+          <button type="button" data-value="Wednesday" aria-pressed="false">Wed</button>
+          <button type="button" data-value="Thursday" aria-pressed="false">Thu</button>
+          <button type="button" data-value="Sunday" aria-pressed="false">Sun</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="q-label">Do you run a trivia night now?</div>
+        <div class="chips" data-q="trivia" data-single>
+          <button type="button" data-value="Yes, weekly" aria-pressed="false">Yes, weekly</button>
+          <button type="button" data-value="Sometimes" aria-pressed="false">Sometimes</button>
+          <button type="button" data-value="No" aria-pressed="false">No</button>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="brewery">Brewery</label><input id="brewery" name="brewery" autocomplete="organization" required></div>
+        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"></div>
+        <div><label for="contact">Email or phone <span class="opt">(optional)</span></label><input id="contact" name="contact" autocomplete="email"></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><label for="comments">Comments <span class="opt">(optional)</span></label><textarea id="comments" name="comments" placeholder="What would make this work better for your taproom? What would stop you from trying it?"></textarea></div>
+      </div>
+
+      <button class="submit" type="submit" id="submit-btn">Send my feedback</button>
+      <div class="form-error" id="form-error" role="alert"></div>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <h2>Thanks, we got it</h2>
+      <p>Your feedback shapes how we build Don't Crack. We'll reach out as test nights get closer.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Crackem is operated by Reviox LLC, Orlando, FL · <a href="mailto:support@crackem.beer">support@crackem.beer</a></div>
+</footer>
+
+<script>
+/* EDIT HERE: path to the horizontal (16:9) video, e.g. "/videos/dont_crack.mp4".
+   Leave "" to show the placeholder. VIDEO_POSTER is an optional still image. */
+const VIDEO_SRC = "";
+const VIDEO_POSTER = "";
+const FORM_ENDPOINT = "/api/dont-crack-feedback";
+const FALLBACK_EMAIL = "aperry@crackem.beer";
+
+if (VIDEO_SRC) {
+  const v = document.createElement("video");
+  v.controls = true;
+  v.playsInline = true;
+  v.preload = "metadata";
+  v.src = VIDEO_SRC;
+  if (VIDEO_POSTER) v.poster = VIDEO_POSTER;
+  const slot = document.getElementById("video-slot");
+  slot.innerHTML = "";
+  slot.appendChild(v);
+}
+
+const answers = { host: "", slowNights: [], trivia: "" };
+
+document.querySelectorAll(".chips").forEach(group => {
+  const key = group.dataset.q;
+  const single = group.hasAttribute("data-single");
+  group.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const on = btn.getAttribute("aria-pressed") === "true";
+    if (single) {
+      group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+      answers[key] = on ? "" : btn.dataset.value;
+    } else {
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+      answers[key] = [...group.querySelectorAll('button[aria-pressed="true"]')].map(b => b.dataset.value);
+    }
+  });
+});
+
+const form = document.getElementById("feedback-form");
+const errorEl = document.getElementById("form-error");
+const submitBtn = document.getElementById("submit-btn");
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  errorEl.textContent = "";
+  const data = Object.fromEntries(new FormData(form).entries());
+  if (!data.name.trim() || !data.brewery.trim()) {
+    errorEl.textContent = "Please add your name and your brewery's name.";
+    return;
+  }
+  if (!answers.host) {
+    errorEl.textContent = "Let us know if you'd host a night.";
+    return;
+  }
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ ...data, ...answers })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(out.error || "");
+    form.style.display = "none";
+    document.getElementById("thanks").style.display = "block";
+  } catch (err) {
+    errorEl.textContent = err.message || ("Something went wrong sending that. Please try again, or email " + FALLBACK_EMAIL + ".");
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send my feedback";
+  }
+});
+</script>
+</body>
+</html>
