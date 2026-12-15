@@ -50,16 +50,20 @@
   .hero p { color: var(--muted); font-size: 20px; max-width: 52ch; margin: 18px 0 0; }
 
   /* Video */
+  /* Intro: pitch and vertical (9:16) video side by side on wide screens, stacked on phones */
+  .intro { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 56px; align-items: center; }
+  @media (min-width: 760px) { .intro { grid-template-columns: 1fr 320px; gap: 48px; } }
   .video-slot {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    max-width: 340px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
     border-radius: var(--radius);
     overflow: hidden;
     background: #2b2119;
     position: relative;
-    margin-bottom: 56px;
   }
-  .video-slot video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .video-slot video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
   .video-placeholder {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -136,15 +140,17 @@
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="tag">In development</div>
-    <h1>Don't Crack</h1>
-    <p>A bluffing game that fills your taproom on a slow weeknight. Everyone plays on their own phone, and the app runs the whole night for you.</p>
-  </section>
+  <div class="intro">
+    <section class="hero">
+      <div class="tag">In development</div>
+      <h1>Don't Crack</h1>
+      <p>A bluffing game that fills your taproom on a slow weeknight. Everyone plays on their own phone, and the app runs the whole night for you.</p>
+    </section>
 
-  <!-- VIDEO: set VIDEO_SRC near the bottom of this file, e.g. "/videos/dont_crack.mp4" -->
-  <div class="video-slot" id="video-slot">
-    <div class="video-placeholder"><div class="play"></div><div>Video coming soon</div></div>
+    <!-- VIDEO (vertical, 9:16): set VIDEO_SRC near the bottom of this file, e.g. "/videos/dont_crack.mp4" -->
+    <div class="video-slot" id="video-slot">
+      <div class="video-placeholder"><div class="play"></div><div>Video coming soon</div></div>
+    </div>
   </div>
 
   <section class="block prose">
@@ -250,7 +256,7 @@
 </footer>
 
 <script>
-/* EDIT HERE: path to the horizontal (16:9) video, e.g. "/videos/dont_crack.mp4".
+/* EDIT HERE: path to the vertical (9:16) video, e.g. "/videos/dont_crack.mp4".
    Leave "" to show the placeholder. VIDEO_POSTER is an optional still image. */
 const VIDEO_SRC = "/videos/dont_crack.mp4";
 const VIDEO_POSTER = "";
