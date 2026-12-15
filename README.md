@@ -27,11 +27,11 @@ When an owner presses "Send my feedback", `api/brewery-feedback.js` emails their
 
 To add a video, put the .mp4 in the repo (for example `videos/last-call.mp4`) and set that feature's `video` field near the top of the script in `preview.html` to `"/videos/last-call.mp4"`.
 
-## Don't Crack feedback (`/dont-crack`)
+## Liebation feedback (`/liebation`)
 
-A one-feature page for brewery owners about Don't Crack, the slow-night bluffing game. It has a 16:9 video slot, how the game plays, what it does for the brewery, and three quick questions (would you host, slowest nights, do you run trivia now). No pricing on the page. Not linked from the site and set to noindex.
+A one-feature page for brewery owners about Liebation (formerly Don't Crack; `/dont-crack` redirects here), the slow-night bluffing game. It has a vertical 9:16 video slot, how the game plays, what it does for the brewery, and three quick questions (would you host, slowest nights, do you run trivia now). No pricing on the page. Not linked from the site and set to noindex.
 
-Submissions go through `api/dont-crack-feedback.js` to `FEEDBACK_EMAIL`, same setup as `/preview`. To add the video, upload it to `videos/` and set `VIDEO_SRC` near the bottom of `dont-crack.html`, e.g. `"/videos/dont_crack.mp4"`.
+Submissions go through `api/liebation-feedback.js` to `FEEDBACK_EMAIL`, same setup as `/preview`. To add the video, upload it to `videos/` and set `VIDEO_SRC` near the bottom of `liebation.html`. It's currently `"/videos/liebation.mp4"`.
 
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
@@ -41,7 +41,7 @@ Submissions go through `api/dont-crack-feedback.js` to `FEEDBACK_EMAIL`, same se
 | `FROM_EMAIL` | yes | A sender verified in SendGrid, e.g. `noreply@crackem.beer` |
 | `REMOVEDATA_SECRET` | yes | Any random string of 32+ characters (signs the confirmation links) |
 | `SUPPORT_EMAIL` | no | Where confirmed requests go. Defaults to `support@crackem.beer` |
-| `FEEDBACK_EMAIL` | no | Where `/preview` and `/dont-crack` feedback goes. Defaults to `aperry@crackem.beer` |
+| `FEEDBACK_EMAIL` | no | Where `/preview` and `/liebation` feedback goes. Defaults to `aperry@crackem.beer` |
 | `SITE_URL` | no | e.g. `https://crackem.us`. Defaults to the host the request came in on |
 | `TURNSTILE_SECRET_KEY` | no | Cloudflare Turnstile secret. When set, also put the site key in `TURNSTILE_SITE_KEY` near the bottom of `removedata.html` |
 

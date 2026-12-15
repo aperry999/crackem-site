@@ -32,8 +32,18 @@
       "permanent": true
     },
     {
+      "source": "/liebation/",
+      "destination": "/liebation",
+      "permanent": true
+    },
+    {
+      "source": "/dont-crack",
+      "destination": "/liebation",
+      "permanent": true
+    },
+    {
       "source": "/dont-crack/",
-      "destination": "/dont-crack",
+      "destination": "/liebation",
       "permanent": true
     }
   ]

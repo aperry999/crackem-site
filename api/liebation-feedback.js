@@ -1,4 +1,4 @@
-// Brewery feedback on Don't Crack from /dont-crack. Emails the answers to
+// Brewery feedback on Liebation from /liebation. Emails the answers to
 // FEEDBACK_EMAIL (defaults to aperry@crackem.beer). If the owner left an email
 // address, reply-to is set to it.
 const { normalizeEmail, sendEmail, readBody } = require("./_lib");
@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
     await sendEmail({
       to,
       replyTo,
-      subject: `Don't Crack feedback from ${brewery}${city ? ` (${city})` : ""}: ${host}`,
+      subject: `Liebation feedback from ${brewery}${city ? ` (${city})` : ""}: ${host}`,
       text: [
         `Name: ${name}`,
         `Brewery: ${brewery}`,
@@ -64,11 +64,11 @@ module.exports = async (req, res) => {
         "Comments:",
         comments || "-",
         "",
-        `Sent ${new Date().toISOString()} from crackem.us/dont-crack`,
+        `Sent ${new Date().toISOString()} from crackem.us/liebation`,
       ].join("\n"),
     });
   } catch (err) {
-    console.error("dont-crack-feedback: could not send email", err);
+    console.error("liebation-feedback: could not send email", err);
     return res.status(500).json({ error: "We couldn't send your feedback. Please try again, or email aperry@crackem.beer." });
   }
 
