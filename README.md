@@ -33,6 +33,15 @@ A one-feature page for brewery owners about Liebation (formerly Don't Crack; `/d
 
 Submissions go through `api/liebation-feedback.js` to `FEEDBACK_EMAIL`, same setup as `/preview`. To add the video, upload it to `videos/` and set `VIDEO_SRC` near the bottom of `liebation.html`. It's currently `"/videos/liebation.mp4"`.
 
+## Liebation pilot signups (`/liebation/pilot`)
+
+Signup page for Toll Road regulars, reached by the QR code at the bar (`/liebation/pilot?src=tollroad`). Any capitalization and a trailing slash work (rewrites in `vercel.json`). The form calls the Supabase RPC `dc_pilot_signup` directly with the publishable key; the table, validation, rate limit, honeypot and confirmation email live in the database (crackem-v2 migration `20270121000000_dc_pilot_signups.sql`).
+
+- `liebation-pilot.html`: the page. Set `VIDEO_SRC` near the bottom to show the 90-second video; empty or missing file hides the section.
+- `liebation-unsubscribe.html` at `/liebation/unsubscribe?t=…`: the link in the confirmation email.
+- `liebation-admin.html` at `/liebation/admin`: sign in with an admin email code, see counts and signups, download CSV.
+- `fonts/`: Space Grotesk 400/700 (SIL Open Font License). `liebation-assets/`: logo and the og:image.
+
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
 | Name | Required | Value |
