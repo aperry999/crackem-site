@@ -49,48 +49,49 @@ const KEY = "sb_publishable_cakFUqdutMamBh8wTmp1jg_6CV91ro_";
 const app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let session = null;
-try { session = JSON.parse(sessionStorage.getItem("lb_admin") || "null"); } catch (e) {}
+try { session = JSON.parse(sessionStorage.getItem("lb_admin2") || "null"); } catch (e) {}
 
-async function auth(path, body) {
-  const r = await fetch(SB + "/auth/v1/" + path, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+async function rpc(fn, body) {
+  const r = await fetch(SB + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
   const out = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(out.msg || out.error_description || out.message || ("HTTP " + r.status));
+  if (!r.ok) throw new Error(out.message || ("HTTP " + r.status));
   return out;
 }
 
+// Sign-in: the database emails a 6-digit code to aperry@crackem.beer (SendGrid, like the check-in alerts).
 function signInForm(msg) {
   document.getElementById("signout").hidden = true;
-  app.innerHTML = '<div class="card"><label for="em">Admin email</label><input id="em" type="email" autocomplete="email">' +
-    '<button id="send">Send me a code</button><p class="err" id="m">' + esc(msg || "") + '</p></div>';
+  app.innerHTML = '<div class="card"><p>We\'ll email a sign-in code to the Crackem admin inbox.</p>' +
+    '<button id="send">Email me a code</button><p class="err" id="m">' + esc(msg || "") + '</p></div>';
   document.getElementById("send").onclick = async () => {
-    const email = document.getElementById("em").value.trim();
     const btn = document.getElementById("send");
     btn.disabled = true;
     try {
-      await auth("otp", { email, create_user: false });
-      codeForm(email);
-    } catch (e) {
-      document.getElementById("m").textContent = /signups not allowed/i.test(e.message)
-        ? "No Crackem account uses that email. Use the email you sign into the Crackem app with."
-        : "Couldn't send a code: " + e.message;
-      btn.disabled = false;
-    }
+      const out = await rpc("dc_admin_send_code");
+      if (!out.ok) throw new Error(out.reason === "too_many" ? "Too many codes in the last hour. Try again later." : "Couldn't send a code.");
+      codeForm();
+    } catch (e) { document.getElementById("m").textContent = e.message; btn.disabled = false; }
   };
 }
 
-function codeForm(email) {
-  app.innerHTML = '<div class="card"><p class="muted">We emailed a code to ' + esc(email) + '. It comes from the same sender as your Crackem app sign-in code, so check spam if it isn\'t there in a minute.</p><label for="code">Code</label>' +
-    '<input id="code" inputmode="numeric" autocomplete="one-time-code"><button id="go">Sign in</button><p class="err" id="m"></p></div>';
-  document.getElementById("go").onclick = async () => {
+function codeForm() {
+  app.innerHTML = '<div class="card"><p class="muted">We sent a 6-digit code to aperry@crackem.beer from Crackem app (alerts@whatscrackin.us). It works once, for 10 minutes.</p>' +
+    '<label for="code">Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button id="go">Sign in</button> ' +
+    '<button id="again" style="background:transparent;border:1px solid var(--line)">Send a new code</button><p class="err" id="m"></p></div>';
+  const go = async () => {
     const btn = document.getElementById("go");
     btn.disabled = true;
     try {
-      const out = await auth("verify", { type: "email", email, token: document.getElementById("code").value.trim() });
-      session = { access_token: out.access_token, expires_at: Date.now() + (out.expires_in || 3600) * 1000 };
-      sessionStorage.setItem("lb_admin", JSON.stringify(session));
+      const out = await rpc("dc_admin_verify", { p_code: document.getElementById("code").value.trim() });
+      if (!out.ok) throw new Error(out.reason === "wrong" ? "That code didn't match." : "That code has expired. Send a new one.");
+      session = { token: out.token, expires_at: Date.now() + (out.expires_in || 3600) * 1000 };
+      sessionStorage.setItem("lb_admin2", JSON.stringify(session));
       load();
-    } catch (e) { document.getElementById("m").textContent = "That code didn't work: " + e.message; btn.disabled = false; }
+    } catch (e) { document.getElementById("m").textContent = e.message; btn.disabled = false; }
   };
+  document.getElementById("go").onclick = go;
+  document.getElementById("code").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  document.getElementById("again").onclick = () => signInForm();
 }
 
 let data = null;
@@ -98,16 +99,13 @@ async function load() {
   if (!session || session.expires_at < Date.now()) { signInForm(); return; }
   document.getElementById("signout").hidden = false;
   app.innerHTML = '<p class="muted">Loading…</p>';
-  const r = await fetch(SB + "/rest/v1/rpc/dc_pilot_admin", {
-    method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: "{}"
-  });
-  if (!r.ok) {
-    const out = await r.json().catch(() => ({}));
-    sessionStorage.removeItem("lb_admin"); session = null;
-    signInForm(/not allowed/.test(out.message || "") ? "That account isn't an admin." : "Please sign in again.");
+  try {
+    data = await rpc("dc_pilot_admin_list", { p_session: session.token });
+  } catch (e) {
+    sessionStorage.removeItem("lb_admin2"); session = null;
+    signInForm("Please sign in again.");
     return;
   }
-  data = await r.json();
   render();
 }
 
@@ -145,7 +143,7 @@ function downloadCsv() {
   URL.revokeObjectURL(a.href);
 }
 
-document.getElementById("signout").onclick = () => { sessionStorage.removeItem("lb_admin"); session = null; signInForm(); };
+document.getElementById("signout").onclick = () => { sessionStorage.removeItem("lb_admin2"); session = null; signInForm(); };
 load();
 </script>
 </body>
