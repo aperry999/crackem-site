@@ -69,12 +69,17 @@ function signInForm(msg) {
     try {
       await auth("otp", { email, create_user: false });
       codeForm(email);
-    } catch (e) { document.getElementById("m").textContent = "Couldn't send a code: " + e.message; btn.disabled = false; }
+    } catch (e) {
+      document.getElementById("m").textContent = /signups not allowed/i.test(e.message)
+        ? "No Crackem account uses that email. Use the email you sign into the Crackem app with."
+        : "Couldn't send a code: " + e.message;
+      btn.disabled = false;
+    }
   };
 }
 
 function codeForm(email) {
-  app.innerHTML = '<div class="card"><p class="muted">We emailed a code to ' + esc(email) + '.</p><label for="code">Code</label>' +
+  app.innerHTML = '<div class="card"><p class="muted">We emailed a code to ' + esc(email) + '. It comes from the same sender as your Crackem app sign-in code, so check spam if it isn\'t there in a minute.</p><label for="code">Code</label>' +
     '<input id="code" inputmode="numeric" autocomplete="one-time-code"><button id="go">Sign in</button><p class="err" id="m"></p></div>';
   document.getElementById("go").onclick = async () => {
     const btn = document.getElementById("go");
