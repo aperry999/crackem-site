@@ -227,6 +227,25 @@ const FIELDS = ["first_name", "last_name", "email", "phone_type", "is_21", "emai
 // Source tag from the QR code (?src=tollroad); anything else counts as direct.
 const SOURCE = ((new URLSearchParams(location.search).get("src") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40)) || "direct";
 
+// Funnel counts: one "visit" per page load and one "form_start" the first time someone types or taps
+// in the form. A random id stays on this phone so repeat loads count once; nothing personal is sent.
+let VISITOR = "";
+try { VISITOR = localStorage.getItem("lb_vid") || ""; } catch (e) {}
+if (!VISITOR) {
+  VISITOR = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9]/g, "");
+  try { localStorage.setItem("lb_vid", VISITOR); } catch (e) {}
+}
+function track(event) {
+  try {
+    fetch(SB + "/rest/v1/rpc/dc_pilot_track", {
+      method: "POST", keepalive: true,
+      headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_visitor: VISITOR, p_event: event, p_source: SOURCE })
+    }).catch(() => {});
+  } catch (e) {}
+}
+track("visit");
+
 // Video: only shown once the file is actually there.
 if (VIDEO_SRC) {
   const section = document.getElementById("video");
@@ -289,6 +308,11 @@ function showErrors(errs) {
     if (target) target.focus({ preventScroll: false });
   }
 }
+
+let started = false;
+const markStarted = () => { if (!started) { started = true; track("form_start"); } };
+form.addEventListener("focusin", markStarted);
+form.addEventListener("input", markStarted);
 
 // Clear a field's message as soon as it's fixed.
 form.addEventListener("input", (e) => { if (e.target.name) setError(e.target.name, ""); });
