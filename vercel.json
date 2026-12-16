@@ -50,27 +50,27 @@
   "rewrites": [
     {
       "source": "/:a([Ll][Ii][Ee][Bb][Aa][Tt][Ii][Oo][Nn])/:b([Pp][Ii][Ll][Oo][Tt])",
-      "destination": "/liebation-pilot.html"
+      "destination": "/liebation-pilot"
     },
     {
       "source": "/:a([Ll][Ii][Ee][Bb][Aa][Tt][Ii][Oo][Nn])/:b([Pp][Ii][Ll][Oo][Tt])/",
-      "destination": "/liebation-pilot.html"
+      "destination": "/liebation-pilot"
     },
     {
       "source": "/liebation/unsubscribe",
-      "destination": "/liebation-unsubscribe.html"
+      "destination": "/liebation-unsubscribe"
     },
     {
       "source": "/liebation/unsubscribe/",
-      "destination": "/liebation-unsubscribe.html"
+      "destination": "/liebation-unsubscribe"
     },
     {
       "source": "/liebation/admin",
-      "destination": "/liebation-admin.html"
+      "destination": "/liebation-admin"
     },
     {
       "source": "/liebation/admin/",
-      "destination": "/liebation-admin.html"
+      "destination": "/liebation-admin"
     }
   ],
   "headers": [
