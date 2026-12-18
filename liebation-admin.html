@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Pilot signups | Liebation admin</title>
+<title>Liebation admin</title>
 <style>
   @font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url("/fonts/space-grotesk-400.woff2") format("woff2"); }
   @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("/fonts/space-grotesk-700.woff2") format("woff2"); }
@@ -34,12 +34,56 @@
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
   th { background: #EFEAE1; font-size: 13px; }
   tr.unsub td { color: #999; }
+  .tabs { display: flex; gap: 6px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+  .tabs a { padding: 10px 14px; color: var(--muted); text-decoration: none; font-weight: 700; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs a.on { color: var(--ink); border-color: var(--amber); }
+  .dot { color: var(--amber); }
+  .lb-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; align-items: center; }
+  .lb-filters select, .lb-filters input { width: auto; margin: 0; font-size: 15px; padding: 8px 10px; }
+  .lb-filters input[type=search] { flex: 1; min-width: 180px; }
+  .lb-progress { font-weight: 700; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; }
+  .lb-progress .keys { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 12px; transition: transform .2s, opacity .2s; }
+  .q.cur { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(224,149,43,.25); }
+  .q.in { animation: slidein .25s ease-out; }
+  @keyframes slidein { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .q h3 { font-size: 20px; margin: 0 0 10px; line-height: 1.3; }
+  .q .ans { background: #EAF4EA; border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; }
+  .q .ans b, .q .lies b { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); display: block; }
+  .q .lies { margin: 0 0 8px; padding: 6px 10px; }
+  .q .lies div { padding: 1px 0; }
+  .q .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin: 8px 0 12px; }
+  .badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 12px; color: var(--ink); }
+  .badge.st-approved { background: #DFF0DF; border-color: #B9DAB9; }
+  .badge.st-rejected { background: #F6DEDC; border-color: #E8BDB8; }
+  .badge.st-retired { background: #EEE; }
+  .nosrc { color: #B26A00; font-weight: 700; }
+  .q .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .q .acts button.ghost, .ghost { background: transparent; border: 1px solid var(--line); }
+  .q .acts button.rej { background: #F6DEDC; }
+  .hint { font-size: 13px; color: #B26A00; }
+  .q textarea, .q input[type=text], .q input[type=url], .q select { width: 100%; font: inherit; font-size: 15px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; margin: 0 0 10px; }
+  .q textarea { min-height: 70px; }
+  .q label.inline { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 0 0 10px; }
+  .q label.inline input { width: auto; margin: 0; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 12px; display: flex; gap: 12px; align-items: center; z-index: 9; }
+  .toast button { padding: 6px 12px; }
+  .mnav { display: none; }
+  @media (max-width: 700px) {
+    .lb-list.review .q:not(.cur) { display: none; }
+    .mnav { display: flex; gap: 8px; margin: 0 0 10px; }
+    .lb-progress .keys { display: none; }
+    .stats { gap: 8px; }
+    .stat { min-width: 0; flex: 1 1 40%; padding: 8px 12px; }
+    .stat b { font-size: 20px; }
+    .toast { bottom: auto; top: 12px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <img src="/liebation-assets/liebation-logo.png" alt="Liebation">
-  <h1>Pilot signups</h1>
+  <h1>Admin</h1>
   <button id="signout" hidden>Sign out</button>
 </header>
 <main id="app"></main>
@@ -95,10 +139,17 @@ function codeForm() {
 }
 
 let data = null;
+function tab() { return location.hash === "#liebrary" ? "liebrary" : "signups"; }
+function tabs() {
+  const t = tab();
+  return '<nav class="tabs"><a href="#signups" class="' + (t === "signups" ? "on" : "") + '">Pilot signups</a>' +
+    '<a href="#liebrary" class="' + (t === "liebrary" ? "on" : "") + '" aria-label="Liebrary">lie<span class="dot">·</span>brary</a></nav>';
+}
 async function load() {
   if (!session || session.expires_at < Date.now()) { signInForm(); return; }
   document.getElementById("signout").hidden = false;
-  app.innerHTML = '<p class="muted">Loading…</p>';
+  if (tab() === "liebrary") { lbLoad(); return; }
+  app.innerHTML = tabs() + '<p class="muted">Loading…</p>';
   try {
     data = await rpc("dc_pilot_admin_list", { p_session: session.token });
   } catch (e) {
@@ -108,6 +159,7 @@ async function load() {
   }
   render();
 }
+window.addEventListener("hashchange", () => { if (session) load(); });
 
 const phoneName = { ios: "iPhone", android: "Android" };
 function render() {
@@ -137,7 +189,7 @@ function render() {
   });
   if (!data.rows.length) html += '<tr><td colspan="9" class="muted">No signups yet.</td></tr>';
   html += '</tbody></table></div>';
-  app.innerHTML = html;
+  app.innerHTML = tabs() + html;
   document.getElementById("refresh").onclick = load;
   document.getElementById("csv").onclick = downloadCsv;
 }
@@ -152,6 +204,216 @@ function downloadCsv() {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+
+// ---------- Liebrary: review draft questions (Aubrey, Dec 18) ----------
+// Every approved question needs a source; no bulk approve: each one is checked on its own.
+const LB = { rows: [], markets: [], status: "draft", kind: "", place: "", q: "", cur: 0, done: 0, editing: null, undo: null };
+const lbStatusName = { draft: "Draft", approved: "Approved", rejected: "Rejected", retired: "Retired" };
+
+async function lbLoad(keepCur) {
+  if (!LB.rows.length) app.innerHTML = tabs() + '<p class="muted">Loading…</p>';
+  let out;
+  try { out = await rpc("dc_liebrary_list", { p_session: session.token }); }
+  catch (e) {
+    if (/not allowed/.test(e.message)) { sessionStorage.removeItem("lb_admin2"); session = null; signInForm("Please sign in again."); return; }
+    app.innerHTML = tabs() + '<p class="err">' + esc(e.message) + '</p>'; return;
+  }
+  LB.rows = out.questions; LB.markets = out.markets;
+  if (!keepCur) { LB.cur = 0; LB.done = 0; }
+  lbRender();
+}
+
+function lbPlace(r) { return r.kind === "local" ? (r.market || r.market_id) : r.kind === "brewery" ? (r.venue || r.venue_id) : ""; }
+function lbFiltered() {
+  const q = LB.q.trim().toLowerCase();
+  return LB.rows.filter((r) =>
+    (!LB.status || r.status === LB.status) && (!LB.kind || r.kind === LB.kind) &&
+    (!LB.place || lbPlace(r) === LB.place) &&
+    (!q || (r.question + " " + r.answer).toLowerCase().includes(q)));
+}
+function lbSafeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+
+function lbCard(r, i, cur) {
+  if (LB.editing === r.id) return lbEditCard(r, i, cur);
+  const src = (r.source_url || "").trim();
+  const href = lbSafeUrl(src);
+  let h = '<article class="q' + (cur ? " cur" : "") + '" data-i="' + i + '" data-id="' + r.id + '">';
+  h += '<h3>' + esc(r.question) + '</h3>';
+  h += '<div class="ans"><b>Real answer</b>' + esc(r.answer) + '</div>';
+  h += '<div class="lies"><b>House lies</b>' + ((r.house_lies || []).length ? r.house_lies.map((l) => '<div>' + esc(l) + '</div>').join("") : '<div class="muted">None</div>') + '</div>';
+  h += '<div>' + (src ? (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(src) + '</a>' : esc(src)) : '<span class="nosrc">No source</span>') + '</div>';
+  h += '<div class="meta"><span class="badge st-' + esc(r.status) + '">' + esc(lbStatusName[r.status] || r.status) + '</span>' +
+       '<span class="badge">' + esc(r.kind) + (lbPlace(r) ? ' · ' + esc(lbPlace(r)) : '') + '</span>' +
+       (r.family_safe ? '<span class="badge">family-safe</span>' : '<span class="badge">not family-safe</span>') +
+       '<span>added ' + esc(new Date(r.created_at).toLocaleDateString([], { dateStyle: "medium" })) + '</span>' +
+       (r.used ? '<span>used in ' + esc(r.used) + ' night' + (r.used === 1 ? '' : 's') + '</span>' : '') + '</div>';
+  h += '<div class="acts">';
+  if (r.status === "draft") {
+    h += '<button data-act="approved"' + (src ? '' : ' disabled') + '>Approve</button><button class="rej" data-act="rejected">Reject</button>';
+  }
+  h += '<button class="ghost" data-act="edit">Edit</button>';
+  if (r.status === "approved") h += '<button class="ghost" data-act="retired">Retire</button>';
+  if (r.status === "retired" || r.status === "rejected") h += '<button class="ghost" data-act="draft">Back to draft</button>';
+  if (r.status === "draft" && !src) h += '<span class="hint">Add a source before approving.</span>';
+  return h + '</div></article>';
+}
+
+function lbEditCard(r, i, cur) {
+  const lies = (r.house_lies || []).join("\n");
+  let h = '<article class="q' + (cur ? " cur" : "") + '" data-i="' + i + '" data-id="' + r.id + '"><form id="lb-edit">';
+  h += '<label for="e-q">Question</label><textarea id="e-q" required>' + esc(r.question) + '</textarea>';
+  h += '<label for="e-a">Real answer</label><input type="text" id="e-a" required value="' + esc(r.answer) + '">';
+  h += '<label for="e-l">House lies, one per line</label><textarea id="e-l">' + esc(lies) + '</textarea>';
+  h += '<label for="e-s">Source link</label><input type="url" id="e-s" placeholder="https://" value="' + esc(r.source_url || "") + '">';
+  if (r.kind === "brewery") {
+    h += '<p class="muted">Brewery question: ' + esc(r.venue || r.venue_id) + '</p>';
+  } else {
+    h += '<label for="e-k">Kind</label><select id="e-k"><option value="general"' + (r.kind === "general" ? " selected" : "") + '>General</option><option value="local"' + (r.kind === "local" ? " selected" : "") + '>Local</option></select>';
+    h += '<div id="e-mwrap"' + (r.kind === "local" ? "" : " hidden") + '><label for="e-m">City</label><select id="e-m">' +
+         LB.markets.map((m) => '<option value="' + esc(m.id) + '"' + (m.id === r.market_id ? " selected" : "") + '>' + esc(m.name) + '</option>').join("") + '</select></div>';
+  }
+  h += '<label class="inline"><input type="checkbox" id="e-f"' + (r.family_safe ? " checked" : "") + '> Family-safe</label>';
+  h += '<div class="acts"><button type="submit">Save</button><button type="button" class="ghost" id="e-cancel">Cancel</button>' +
+       (r.status === "approved" ? '<span class="muted">Stays approved.</span>' : '') + '<span class="err" id="e-err"></span></div>';
+  return h + '</form></article>';
+}
+
+function lbRender(animate) {
+  const all = LB.rows;
+  const count = (st, k) => all.filter((r) => r.status === st && (!k || r.kind === k)).length;
+  const stat = (n, label) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(label) + '</span></div>';
+  let h = tabs();
+  h += '<div class="stats">' + stat(count("draft"), "Drafts") +
+       stat(count("approved"), "Approved (" + count("approved", "general") + " general / " + count("approved", "local") + " local" +
+            (count("approved", "brewery") ? " / " + count("approved", "brewery") + " brewery" : "") + ")") +
+       stat(count("rejected"), "Rejected") + stat(count("retired"), "Retired") + '</div>';
+  const places = [...new Set(all.map(lbPlace).filter(Boolean))].sort();
+  h += '<div class="lb-filters">' +
+       '<select id="f-st" aria-label="Status">' + ["draft", "approved", "rejected", "retired", ""].map((v) => '<option value="' + v + '"' + (LB.status === v ? " selected" : "") + '>' + (v ? lbStatusName[v] : "All statuses") + '</option>').join("") + '</select>' +
+       '<select id="f-k" aria-label="Kind">' + [["", "All kinds"], ["general", "General"], ["local", "Local"], ["brewery", "Brewery"]].map(([v, t]) => '<option value="' + v + '"' + (LB.kind === v ? " selected" : "") + '>' + t + '</option>').join("") + '</select>' +
+       '<select id="f-p" aria-label="City or brewery"><option value="">All cities and breweries</option>' + places.map((p) => '<option' + (LB.place === p ? " selected" : "") + '>' + esc(p) + '</option>').join("") + '</select>' +
+       '<input type="search" id="f-q" placeholder="Search questions and answers" value="' + esc(LB.q) + '"></div>';
+  const list = lbFiltered();
+  if (LB.cur >= list.length) LB.cur = Math.max(0, list.length - 1);
+  if (list.length) {
+    const reviewing = LB.status === "draft";
+    const total = reviewing ? LB.done + list.length : list.length;
+    const pos = reviewing ? LB.done + LB.cur + 1 : LB.cur + 1;
+    h += '<div class="lb-progress">' + pos + ' of ' + total + '<span class="keys">A approve · R reject · E edit · ← → move</span></div>';
+    h += '<div class="mnav"><button class="ghost" id="m-prev">← Previous</button><button class="ghost" id="m-next">Next →</button></div>';
+    h += '<div class="lb-list review">' + list.map((r, i) => lbCard(r, i, i === LB.cur)).join("") + '</div>';
+  } else {
+    h += '<p class="muted">' + (LB.status === "draft" && !LB.q ? "No drafts to review." : "Nothing matches.") + '</p>';
+  }
+  app.innerHTML = h;
+  const curEl = app.querySelector(".q.cur");
+  if (curEl && animate) { curEl.classList.add("in"); }
+  if (curEl && animate !== false && LB.scroll) { curEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  LB.scroll = false;
+  lbWire(list);
+}
+
+function lbWire(list) {
+  const set = (id, key) => { const el = document.getElementById(id); el.oninput = el.onchange = () => { LB[key] = el.value; LB.cur = 0; LB.done = 0; LB.editing = null; if (id === "f-q") { lbRenderKeepFocus(); } else lbRender(); }; };
+  set("f-st", "status"); set("f-k", "kind"); set("f-p", "place"); set("f-q", "q");
+  const prev = document.getElementById("m-prev"), next = document.getElementById("m-next");
+  if (prev) prev.onclick = () => lbMove(-1);
+  if (next) next.onclick = () => lbMove(1);
+  app.querySelectorAll(".q").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const i = +el.dataset.i;
+      const b = e.target.closest("button[data-act]");
+      if (i !== LB.cur && !b && LB.editing == null) { LB.cur = i; lbRender(false); return; }
+      if (!b) return;
+      LB.cur = i;
+      const r = list[i];
+      if (b.dataset.act === "edit") { LB.editing = r.id; lbRender(false); lbFocusEdit(); }
+      else lbSetStatus(r, b.dataset.act);
+    });
+  });
+  const form = document.getElementById("lb-edit");
+  if (form) {
+    const k = document.getElementById("e-k");
+    if (k) k.onchange = () => { document.getElementById("e-mwrap").hidden = k.value !== "local"; };
+    document.getElementById("e-cancel").onclick = () => { LB.editing = null; lbRender(false); };
+    form.onsubmit = (e) => { e.preventDefault(); lbSave(list[LB.cur]); };
+    form.addEventListener("keydown", (e) => { if (e.key === "Escape") { LB.editing = null; lbRender(false); } });
+  }
+}
+function lbRenderKeepFocus() {
+  const el = document.getElementById("f-q"); const at = el.selectionStart;
+  lbRender(false);
+  const n = document.getElementById("f-q"); n.focus(); n.setSelectionRange(at, at);
+}
+function lbFocusEdit() { const el = document.getElementById("e-q"); if (el) el.focus(); }
+function lbMove(d) {
+  const n = lbFiltered().length;
+  if (!n || LB.editing != null) return;
+  LB.cur = Math.min(n - 1, Math.max(0, LB.cur + d));
+  LB.scroll = true;
+  lbRender(d > 0);
+}
+
+async function lbSetStatus(r, st, isUndo) {
+  const was = r.status;
+  if (st === "approved" && !(r.source_url || "").trim()) { toast("Add a source before approving."); return; }
+  try { await rpc("dc_liebrary_set_status", { p_session: session.token, p_id: r.id, p_status: st }); }
+  catch (e) { toast(e.message); return; }
+  const leaves = LB.status && st !== LB.status;          // the card drops out of this filter
+  r.status = st;
+  if (leaves && !isUndo && LB.status === "draft") LB.done++;
+  if (isUndo && LB.status === "draft" && st === "draft") { LB.done = Math.max(0, LB.done - 1); }
+  if (isUndo) {
+    const i = lbFiltered().indexOf(r); if (i >= 0) LB.cur = i;
+  }
+  LB.scroll = true;
+  lbRender(leaves && !isUndo);
+  if (!isUndo) {
+    const word = { approved: "Approved", rejected: "Rejected", retired: "Retired", draft: "Back to draft" }[st];
+    toast(word + ".", () => lbSetStatus(r, was, true));
+  }
+}
+
+async function lbSave(r) {
+  const lies = document.getElementById("e-l").value.split("\n").map((s) => s.trim()).filter(Boolean);
+  const p = { id: r.id, question: document.getElementById("e-q").value.trim(), answer: document.getElementById("e-a").value.trim(),
+              house_lies: lies, source_url: document.getElementById("e-s").value.trim(), family_safe: document.getElementById("e-f").checked };
+  const k = document.getElementById("e-k");
+  if (k) { p.kind = k.value; p.market_id = k.value === "local" ? document.getElementById("e-m").value : ""; }
+  if (!p.question || !p.answer) { document.getElementById("e-err").textContent = "Question and answer can't be empty."; return; }
+  if (r.status === "approved" && !p.source_url) { document.getElementById("e-err").textContent = "An approved question needs a source."; return; }
+  try { await rpc("dc_liebrary_save", { p_session: session.token, p }); }
+  catch (e) { document.getElementById("e-err").textContent = e.message; return; }
+  LB.editing = null;
+  await lbLoad(true);
+  toast("Saved.");
+}
+
+let toastTimer = null;
+function toast(msg, undo) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  clearTimeout(toastTimer);
+  const t = document.createElement("div");
+  t.className = "toast"; t.setAttribute("role", "status");
+  t.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button>Undo</button>' : '');
+  if (undo) t.querySelector("button").onclick = () => { t.remove(); clearTimeout(toastTimer); undo(); };
+  document.body.appendChild(t);
+  toastTimer = setTimeout(() => t.remove(), 5000);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (tab() !== "liebrary" || !session || LB.editing != null) return;
+  if (e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const list = lbFiltered(); const r = list[LB.cur];
+  const k = e.key.toLowerCase();
+  if (k === "arrowright") { e.preventDefault(); lbMove(1); }
+  else if (k === "arrowleft") { e.preventDefault(); lbMove(-1); }
+  else if (!r) return;
+  else if (k === "a" && r.status === "draft") lbSetStatus(r, "approved");
+  else if (k === "r" && r.status === "draft") lbSetStatus(r, "rejected");
+  else if (k === "e") { e.preventDefault(); LB.editing = r.id; lbRender(false); lbFocusEdit(); }
+});
 
 document.getElementById("signout").onclick = () => { sessionStorage.removeItem("lb_admin2"); session = null; signInForm(); };
 load();
