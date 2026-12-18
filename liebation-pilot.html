@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liebation</title>
-<meta name="description" content="Liebation: the bluffing game you play on your phone.">
+<meta name="description" content="Make up a fake answer. Fool the whole taproom. Find the truth before they fool you.">
 <meta property="og:title" content="Liebation">
 <meta property="og:description" content="Make up a fake answer. Fool the whole taproom. Find the truth before they fool you.">
 <meta property="og:image" content="https://crackem.us/liebation-assets/og.png">
@@ -23,33 +23,65 @@
     --ink: #1B1B1F;
     --paper: #F6F3EE;
     --amber: #E0952B;
-    --field: #26262B;
-    --line: #3A3A41;
-    --label: #CFC9BF;
-    --error: #FF8A7A;
+    --amber-dark: #A9661A;
+    --muted: #5E5A55;
+    --line: #DED8CE;
+    --error: #B3261E;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.5; }
-  .wrap { max-width: 440px; margin: 0 auto; padding: calc(48px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom)); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.55; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 22px; }
 
-  /* Logo: fades in slowly */
-  .logo { display: block; width: min(260px, 70vw); height: auto; margin: 8px auto 40px; opacity: 0; animation: fadein 3s ease-in 0.4s forwards; }
-  @keyframes fadein { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .logo { animation: none; opacity: 1; } }
+  /* Hero */
+  .hero { background: var(--ink); color: var(--paper); padding: calc(36px + env(safe-area-inset-top)) 0 44px; text-align: center; }
+  .eyebrow { color: var(--amber); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 26px; }
+  .logo { display: block; width: min(300px, 78vw); height: auto; margin: 0 auto 28px; }
+  .hero h1 { font-size: clamp(30px, 8.4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .hero .sub { color: #CFC9BF; font-size: 18px; margin: 0 auto 28px; max-width: 30ch; }
+  .btn {
+    display: inline-block; font: inherit; font-weight: 700; font-size: 18px;
+    background: var(--amber); color: var(--ink); border: 0; border-radius: 999px;
+    padding: 15px 34px; text-decoration: none; cursor: pointer; min-height: 52px;
+  }
+  .btn:hover { background: #EBA445; }
+  .btn:focus-visible, input:focus-visible, .choice input:focus-visible + span, .check input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
-  /* Video (vertical) */
-  .video-frame { width: 100%; max-width: 360px; margin: 0 auto 40px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
+  section.block { padding: 40px 0 0; }
+  h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 16px; }
+
+  /* Video */
+  .video { padding-top: 32px; }
+  .video-frame { width: 100%; max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
   .video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .caption { text-align: center; color: var(--muted); font-size: 15px; margin: 12px 0 0; }
 
-  /* Form */
+  /* How it plays */
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 16px 48px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -2px;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--amber);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .note { background: #EDE7DC; border-radius: 14px; padding: 14px 16px; margin: 6px 0 0; }
+
+  ul.details { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.details li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  ul.details li:first-child { border-top: 1px solid var(--line); }
+  .winner { font-weight: 700; margin: 0; }
+
+  /* Signup */
+  .signup { padding: 44px 0 8px; scroll-margin-top: 12px; }
+  .signup .body { color: var(--muted); margin: 0 0 22px; }
   .field { margin-bottom: 18px; }
-  label.lbl, .legend { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; color: var(--label); padding: 0; }
+  label.lbl, .legend { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
   input[type=text], input[type=email] {
     width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border-radius: 12px;
-    border: 1.5px solid var(--line); background: var(--field); color: var(--paper); min-height: 50px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink); min-height: 50px;
   }
-  input[type=text]:focus, input[type=email]:focus { border-color: var(--amber); outline: none; }
+  input[type=text]:focus, input[type=email]:focus { border-color: var(--ink); outline: none; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -57,90 +89,128 @@
   .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .choice span {
     display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px;
-    border: 1.5px solid var(--line); background: var(--field); font-weight: 700;
+    border: 1.5px solid var(--line); background: #fff; font-weight: 700;
   }
-  .choice input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; cursor: pointer; color: var(--label); }
-  .check input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--amber); }
-  .err { color: var(--error); font-size: 14px; margin: 6px 0 0; }
+  .choice input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; cursor: pointer; }
+  .check input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+  .err { color: var(--error); font-size: 14px; margin: 6px 0 0; min-height: 0; }
   .err:empty { display: none; }
   .invalid input[type=text], .invalid input[type=email], .invalid .choice span { border-color: var(--error); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .btn {
-    display: block; width: 100%; margin-top: 12px; font: inherit; font-weight: 700; font-size: 18px;
-    background: var(--amber); color: var(--ink); border: 0; border-radius: 999px;
-    padding: 15px 34px; cursor: pointer; min-height: 52px;
-  }
-  .btn:hover { background: #EBA445; }
-  .btn:disabled { opacity: 0.6; cursor: wait; }
-  .btn:focus-visible, input:focus-visible, .choice input:focus-visible + span, .check input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .submit { width: 100%; margin-top: 12px; }
+  .submit:disabled { opacity: 0.6; cursor: wait; }
+  .small { color: var(--muted); font-size: 13px; margin: 12px 0 0; text-align: center; }
   .form-err { color: var(--error); font-weight: 700; text-align: center; margin: 12px 0 0; }
   .form-err:empty { display: none; }
-  .success { display: none; text-align: center; padding: 12px 0; }
-  .success h2 { color: var(--amber); font-size: 26px; margin: 0 0 10px; }
-  .success p { margin: 0; color: var(--label); }
+  .success { display: none; background: var(--ink); color: var(--paper); border-radius: 18px; padding: 28px 22px; text-align: center; }
+  .success h2 { color: var(--amber); }
+  .success p { margin: 0; color: #E4DED4; }
+
+  main.wrap { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
 
-<main class="wrap">
-  <img class="logo" src="/liebation-assets/liebation-eyes.png" width="900" height="323" alt="Liebation" aria-label="Liebation" role="img">
-
-  <!-- Video: set VIDEO_SRC near the bottom of this file. If the file fails to load, this spot hides. -->
-  <div class="video-frame" id="video"></div>
-
-  <form id="form" novalidate aria-label="Sign up for Liebation">
-    <div class="row2">
-      <div class="field" data-field="first_name">
-        <label class="lbl" for="first_name">First name</label>
-        <input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required>
-        <p class="err" id="err-first_name"></p>
-      </div>
-      <div class="field" data-field="last_name">
-        <label class="lbl" for="last_name">Last name</label>
-        <input type="text" id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required>
-        <p class="err" id="err-last_name"></p>
-      </div>
-    </div>
-
-    <div class="field" data-field="email">
-      <label class="lbl" for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>
-      <p class="err" id="err-email"></p>
-    </div>
-
-    <fieldset class="field" data-field="phone_type">
-      <legend class="legend">Phone type</legend>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="phone_type" value="ios" required><span>iPhone</span></label>
-        <label class="choice"><input type="radio" name="phone_type" value="android"><span>Android</span></label>
-      </div>
-      <p class="err" id="err-phone_type"></p>
-    </fieldset>
-
-    <div class="field" data-field="is_21">
-      <label class="check"><input type="checkbox" id="is_21" name="is_21" required><span>I'm 21 or older.</span></label>
-      <p class="err" id="err-is_21"></p>
-    </div>
-    <div class="field" data-field="email_consent">
-      <label class="check"><input type="checkbox" id="email_consent" name="email_consent" required><span>Email me about game nights.</span></label>
-      <p class="err" id="err-email_consent"></p>
-    </div>
-
-    <div class="hp" aria-hidden="true">
-      <label for="website">Leave this empty</label>
-      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-    </div>
-
-    <button class="btn" type="submit" id="submit">Count me in</button>
-    <p class="form-err" id="form-err" role="alert"></p>
-  </form>
-
-  <div class="success" id="success" tabindex="-1">
-    <h2>You're on the list.</h2>
-    <p>Spots are limited, so we'll email you when we have one for you. Keep an eye on your inbox, and check your spam folder just in case.</p>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Toll Road Brewing · Ocoee</p>
+    <img class="logo" src="/liebation-assets/liebation-logo.png" width="1000" height="347" alt="Liebation" aria-label="Liebation" role="img">
+    <h1>The bluffing game you play on your phone.</h1>
+    <p class="sub">Make up a fake answer. Fool the whole taproom. Find the truth before they fool you.</p>
+    <a class="btn" href="#signup" id="cta">Save my spot</a>
   </div>
+</header>
+
+<main class="wrap">
+  <!-- Video: set VIDEO_SRC (and optionally VIDEO_POSTER) near the bottom of this file.
+       While VIDEO_SRC is empty, or if the file fails to load, this section stays hidden. -->
+  <section class="video" id="video" hidden>
+    <div class="video-frame" id="video-frame"></div>
+    <p class="caption">90 seconds on how a night works.</p>
+  </section>
+
+  <section class="block">
+    <h2>How it plays</h2>
+    <ol class="steps">
+      <li>A real question goes up on the TV. Something strange but true.</li>
+      <li>Everyone writes a fake answer on their phone.</li>
+      <li>The real answer gets shuffled in with the lies. Vote for the one you think is true.</li>
+      <li>Score points for finding the truth and for every player who falls for your lie.</li>
+    </ol>
+    <p class="note">One round is about the players themselves, so expect to learn something about the people in the room.</p>
+  </section>
+
+  <section class="block">
+    <h2>The details</h2>
+    <ul class="details">
+      <li>Free to play</li>
+      <li>21+</li>
+      <li>About an hour, on a Tuesday night at Toll Road</li>
+      <li>Bring your phone. We'll send you the app before game night.</li>
+    </ul>
+    <p class="winner">The winner gets bragging rights and a reel to post.</p>
+  </section>
+
+  <section class="signup" id="signup">
+    <form id="form" novalidate>
+      <h2>We're running a few private test nights first.</h2>
+      <p class="body">Spots are limited. Sign up and we'll email you when there's a seat with your name on it.</p>
+
+      <div class="row2">
+        <div class="field" data-field="first_name">
+          <label class="lbl" for="first_name">First name</label>
+          <input type="text" id="first_name" name="first_name" autocomplete="given-name" maxlength="60" required>
+          <p class="err" id="err-first_name"></p>
+        </div>
+        <div class="field" data-field="last_name">
+          <label class="lbl" for="last_name">Last name</label>
+          <input type="text" id="last_name" name="last_name" autocomplete="family-name" maxlength="60" required>
+          <p class="err" id="err-last_name"></p>
+        </div>
+      </div>
+
+      <div class="field" data-field="email">
+        <label class="lbl" for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>
+        <p class="err" id="err-email"></p>
+      </div>
+
+      <fieldset class="field" data-field="phone_type">
+        <legend class="legend">Phone type</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="phone_type" value="ios" required><span>iPhone</span></label>
+          <label class="choice"><input type="radio" name="phone_type" value="android"><span>Android</span></label>
+        </div>
+        <p class="err" id="err-phone_type"></p>
+      </fieldset>
+
+      <div class="field" data-field="is_21">
+        <label class="check"><input type="checkbox" id="is_21" name="is_21" required><span>I'm 21 or older.</span></label>
+        <p class="err" id="err-is_21"></p>
+      </div>
+      <div class="field" data-field="email_consent">
+        <label class="check"><input type="checkbox" id="email_consent" name="email_consent" required><span>Email me about Liebation game nights.</span></label>
+        <p class="err" id="err-email_consent"></p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="btn submit" type="submit" id="submit">Count me in</button>
+      <p class="form-err" id="form-err" role="alert"></p>
+      <p class="small">We only use your email for Liebation. No spam, and you can opt out anytime.</p>
+    </form>
+
+    <div class="success" id="success" tabindex="-1">
+      <h2>You're on the list.</h2>
+      <p>Spots are limited, so we'll email you when we have one for you. Keep an eye on your inbox, and check your spam folder just in case.</p>
+    </div>
+  </section>
 </main>
+
 
 <script>
 /* EDIT HERE ------------------------------------------------------------------------------
@@ -176,25 +246,23 @@ function track(event) {
 }
 track("visit");
 
-// Video: the spot stays; if the file is missing or fails to load, the spot hides.
-const videoSpot = document.getElementById("video");
-if (!VIDEO_SRC) {
-  videoSpot.hidden = true;
-} else {
+// Video: only shown once the file is actually there.
+if (VIDEO_SRC) {
+  const section = document.getElementById("video");
   const v = document.createElement("video");
   v.controls = true;
   v.playsInline = true;
   v.setAttribute("playsinline", "");
   v.preload = "metadata";
   if (VIDEO_POSTER) v.poster = VIDEO_POSTER;
-  const hide = () => { videoSpot.hidden = true; v.remove(); };
-  v.addEventListener("error", hide, { once: true });
+  v.addEventListener("loadedmetadata", () => { section.hidden = false; }, { once: true });
+  v.addEventListener("error", () => { section.hidden = true; v.remove(); }, { once: true });
   const source = document.createElement("source");
   source.src = VIDEO_SRC;
   source.type = "video/mp4";
-  source.addEventListener("error", hide, { once: true });
+  source.addEventListener("error", () => { section.hidden = true; v.remove(); }, { once: true });
   v.appendChild(source);
-  videoSpot.appendChild(v);
+  document.getElementById("video-frame").appendChild(v);
 }
 
 const form = document.getElementById("form");
