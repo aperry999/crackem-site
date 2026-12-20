@@ -57,6 +57,14 @@
       "destination": "/liebation-pilot"
     },
     {
+      "source": "/:a([Ll][Ii][Ee][Bb][Aa][Tt][Ii][Oo][Nn])/:b([Tt][Ee][Ss][Tt])",
+      "destination": "/liebation-test"
+    },
+    {
+      "source": "/:a([Ll][Ii][Ee][Bb][Aa][Tt][Ii][Oo][Nn])/:b([Tt][Ee][Ss][Tt])/",
+      "destination": "/liebation-test"
+    },
+    {
       "source": "/liebation/unsubscribe",
       "destination": "/liebation-unsubscribe"
     },
