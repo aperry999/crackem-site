@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liebation testers: get the app</title>
+<meta name="description" content="How to install the Liebation test app on iPhone or Android.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Liebation testers: get the app">
+<meta property="og:description" content="Install the test app on iPhone or Android in a few minutes.">
+<meta property="og:image" content="https://crackem.us/liebation-assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://crackem.us/liebation/test">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B1B1F">
+<link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/space-grotesk-400.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/space-grotesk-700.woff2") format("woff2"); }
+  :root { --ink: #1B1B1F; --paper: #F6F3EE; --amber: #E0952B; --muted: #5E5A55; --line: #DED8CE; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.55; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
+
+  .hero { background: var(--ink); color: var(--paper); padding: calc(36px + env(safe-area-inset-top)) 0 40px; text-align: center; }
+  .eyebrow { color: var(--amber); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 24px; }
+  .logo { display: block; width: min(280px, 74vw); height: auto; margin: 0 auto 26px; }
+  .hero h1 { font-size: clamp(28px, 7.6vw, 38px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .hero .sub { color: #CFC9BF; font-size: 18px; margin: 0 auto 26px; max-width: 32ch; }
+
+  .picker { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 0 auto; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; font-size: 18px;
+    background: var(--amber); color: var(--ink); border: 0; border-radius: 999px;
+    padding: 14px 26px; text-decoration: none; cursor: pointer; min-height: 52px; text-align: center;
+  }
+  .btn:hover { background: #EBA445; }
+  .btn.ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px #4A4740; }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--amber); }
+  .btn.dark { background: var(--ink); color: var(--paper); }
+  .btn.dark:hover { background: #33322F; }
+  .btn.wide { width: 100%; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  section.block { padding: 40px 0 0; scroll-margin-top: 12px; }
+  h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  .yours { display: none; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin: 0 0 6px; }
+  .is-yours .yours { display: block; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 20px 48px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: -2px;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--amber);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  ol.steps .btn { margin-top: 10px; }
+  .hint { display: block; color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .note { background: #EDE7DC; border-radius: 14px; padding: 14px 16px; margin: 4px 0 0; font-size: 16px; }
+  .pending { background: var(--ink); color: #E4DED4; border-radius: 14px; padding: 16px 18px; }
+  .pending strong { color: var(--amber); }
+
+  details { border-top: 1px solid var(--line); padding: 12px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 8px 0 0; color: var(--muted); }
+
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 40px 0 0; }
+  main.wrap { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+  .foot { color: var(--muted); font-size: 14px; text-align: center; margin: 36px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tester setup</p>
+    <img class="logo" src="/liebation-assets/liebation-logo.png" width="1000" height="347" alt="Liebation">
+    <h1>Get the test app.</h1>
+    <p class="sub">Takes about three minutes. Pick your phone and follow the steps.</p>
+    <div class="picker">
+      <a class="btn" href="#iphone" id="pick-iphone">iPhone</a>
+      <a class="btn" href="#android" id="pick-android">Android</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block" id="iphone">
+    <p class="yours">Looks like your phone</p>
+    <h2>iPhone</h2>
+    <p class="lede">You'll get the test version of Crackem through TestFlight, Apple's app for testing new apps.</p>
+
+    <div id="ios-ready">
+      <ol class="steps">
+        <li>Install TestFlight from the App Store. It's free.
+          <a class="btn dark" href="https://apps.apple.com/app/testflight/id899247664" rel="noopener">Get TestFlight</a>
+        </li>
+        <li>Come back to this page on your iPhone and tap the button below.
+          <a class="btn" href="#" id="testflight-link" rel="noopener">Join the Crackem test</a>
+          <span class="hint">It opens TestFlight. If it opens a web page instead, install TestFlight first, then tap the button again.</span>
+        </li>
+        <li>In TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+        <li>Open Crackem and sign in with the email address you gave us.</li>
+      </ol>
+      <p class="note">Already have Crackem from the App Store? The test version replaces it on your phone.</p>
+    </div>
+
+    <div id="ios-pending" hidden>
+      <p class="pending"><strong>The iPhone link isn't open yet.</strong> If you signed up for a game night, we'll email it to you as soon as it is. Nothing to do until then.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block" id="android">
+    <p class="yours">Looks like your phone</p>
+    <h2>Android</h2>
+    <p class="lede">You'll install a test version called "Crackem (test)". It sits next to the regular Crackem app, so you don't lose anything.</p>
+
+    <ol class="steps">
+      <li>On your Android phone, tap the button below to download the app.
+        <a class="btn" href="#" id="apk-link">Download the test app</a>
+        <span class="hint">It's a large file (about 80 MB), so Wi-Fi helps.</span>
+      </li>
+      <li>Your browser may warn that the file could be harmful. Tap <strong>Download anyway</strong>. It's only saying the app didn't come from the Play Store.</li>
+      <li>Tap the downloaded file to open it. If your phone asks, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>. If Google Play Protect says the app is unrecognized, tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
+      <li>Open <strong>Crackem (test)</strong> and sign in with the email address you gave us.</li>
+    </ol>
+
+    <div id="play-option" hidden>
+      <p class="note">Got an invite email for Google Play testing instead? Use <a href="#" id="play-link">this Play Store link</a>. It only works with the Google account we invited.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="block" id="after">
+    <h2>Once you're in</h2>
+    <p class="lede">A few things that trip people up.</p>
+    <details>
+      <summary>Why do I need to use the same email?</summary>
+      <p>Liebation is switched on account by account during testing. If you sign in with a different email, the game won't show up for you.</p>
+    </details>
+    <details>
+      <summary>Do I have to be at the brewery?</summary>
+      <p>Yes. You can only join a game night from inside the brewery, so leave location turned on for Crackem.</p>
+    </details>
+    <details>
+      <summary>Will the app ask for my camera?</summary>
+      <p>It may ask when you join a game, so you can add a selfie for the lobby wall. You can say no and still play.</p>
+    </details>
+    <details>
+      <summary>How do I get updates?</summary>
+      <p>Most updates arrive by themselves. Close the app completely and open it again to pick them up.</p>
+    </details>
+    <details>
+      <summary>Something went wrong</summary>
+      <p>Reply to the email that sent you here and tell us what phone you have and what you saw. A screenshot helps.</p>
+    </details>
+  </section>
+
+  <p class="foot">Liebation is made by Crackem. 21+ only.</p>
+</main>
+
+<script>
+/* EDIT HERE ------------------------------------------------------------------------------
+   TESTFLIGHT_URL: the public TestFlight link (https://testflight.apple.com/join/XXXXXXXX).
+     While it's "", the iPhone section says the link isn't open yet.
+   ANDROID_APK_URL: the "Crackem (test)" APK from EAS (preview build).
+   PLAY_TEST_URL: optional Google Play internal-testing "Join on the web" link. "" hides it. */
+const TESTFLIGHT_URL = "";
+const ANDROID_APK_URL = "https://expo.dev/artifacts/eas/OASJP0AMVNvOh4ZcbD5-EUOVxGvhIvkKF969abRgrkY.apk";
+const PLAY_TEST_URL = "";
+/* -------------------------------------------------------------------------------------- */
+
+if (TESTFLIGHT_URL) {
+  document.getElementById("testflight-link").href = TESTFLIGHT_URL;
+} else {
+  document.getElementById("ios-ready").hidden = true;
+  document.getElementById("ios-pending").hidden = false;
+}
+document.getElementById("apk-link").href = ANDROID_APK_URL;
+if (PLAY_TEST_URL) {
+  document.getElementById("play-link").href = PLAY_TEST_URL;
+  document.getElementById("play-option").hidden = false;
+}
+
+// Put the visitor's own phone first and label it. Desktop visitors see iPhone first.
+const ua = navigator.userAgent || "";
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (isAndroid || isIOS) {
+  const mine = document.getElementById(isAndroid ? "android" : "iphone");
+  mine.classList.add("is-yours");
+  if (isAndroid) {
+    const main = document.querySelector("main");
+    const iphone = document.getElementById("iphone");
+    const divider = iphone.nextElementSibling;
+    main.insertBefore(mine, iphone);
+    main.insertBefore(divider, iphone);
+    const picker = document.querySelector(".picker");
+    picker.insertBefore(document.getElementById("pick-android"), document.getElementById("pick-iphone"));
+  }
+  document.getElementById(isAndroid ? "pick-iphone" : "pick-android").classList.add("ghost");
+}
+</script>
+</body>
+</html>

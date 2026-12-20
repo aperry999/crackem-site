@@ -42,6 +42,16 @@ Signup page for Toll Road regulars, reached by the QR code at the bar (`/liebati
 - `liebation-admin.html` at `/liebation/admin`: sign in with an admin email code, see counts and signups, download CSV.
 - `fonts/`: Space Grotesk 400/700 (SIL Open Font License). `liebation-assets/`: logo and the og:image.
 
+## Liebation tester setup (`/liebation/test`)
+
+Install instructions for testers, iPhone and Android, on one page. Not linked from the site and set to noindex. It puts the visitor's own phone first. Any capitalization and a trailing slash work (rewrites in `vercel.json`).
+
+The links live near the bottom of `liebation-test.html`:
+
+- `TESTFLIGHT_URL`: the public TestFlight link. While it's empty, the iPhone section says the link isn't open yet.
+- `ANDROID_APK_URL`: the "Crackem (test)" APK from the EAS preview build. Swap it when there's a newer build.
+- `PLAY_TEST_URL`: optional Play internal-testing "Join on the web" link. Empty hides it.
+
 ### Environment variables (Vercel → Project → Settings → Environment Variables)
 
 | Name | Required | Value |
