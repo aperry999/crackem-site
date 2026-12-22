@@ -40,6 +40,9 @@
   .logo { display: block; width: min(300px, 78vw); height: auto; margin: 0 auto 28px; }
   .hero h1 { font-size: clamp(30px, 8.4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 14px; }
   .hero .sub { color: #CFC9BF; font-size: 18px; margin: 0 auto 28px; max-width: 30ch; }
+  .when { display: inline-block; color: var(--amber); font-weight: 700; font-size: 15px; line-height: 1.45; border: 1.5px solid rgba(224,149,43,0.55); border-radius: 18px; padding: 9px 18px; margin: 0 auto 24px; }
+  .when span { display: block; white-space: nowrap; }
+  .next { color: var(--ink); font-weight: 700; font-size: 15px; text-align: center; margin: 14px 0 0; }
   .btn {
     display: inline-block; font: inherit; font-weight: 700; font-size: 18px;
     background: var(--amber); color: var(--ink); border: 0; border-radius: 999px;
@@ -118,6 +121,7 @@
     <img class="logo" src="/liebation-assets/liebation-logo.png" width="1000" height="347" alt="Liebation" aria-label="Liebation" role="img">
     <h1>The bluffing game you play on your phone.</h1>
     <p class="sub">Make up a fake answer. Fool the whole taproom. Find the truth before they fool you.</p>
+    <p class="when"><span>First test night: Tue, Jan 12 · 7pm</span> <span>Toll Road · limited seats</span></p>
     <a class="btn" href="#signup" id="cta">Save my spot</a>
   </div>
 </header>
@@ -201,6 +205,7 @@
 
       <button class="btn submit" type="submit" id="submit">Count me in</button>
       <p class="form-err" id="form-err" role="alert"></p>
+      <p class="next">Can't make it? Sign up anyway and we'll save you a seat at the next one.</p>
       <p class="small">We only use your email for Liebation. No spam, and you can opt out anytime.</p>
     </form>
 
