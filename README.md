@@ -19,6 +19,10 @@ How it works:
 
 The link is signed, so nothing is stored. Spam protection is a hidden honeypot field, plus Cloudflare Turnstile once its keys are set.
 
+## Breweries page (`/breweries`)
+
+What the new version does for breweries, with an early access signup form. `api/brewery-early-access.js` adds signups to the MailerLite group "Brewery early access" (brewery goes in `company`, plus `city`, `slow_night` and `signup_source`). If `MAILERLITE_API_KEY` is missing or MailerLite is down, the signup is emailed to `FEEDBACK_EMAIL` so it isn't lost. Same hidden honeypot field as the other forms. The page doesn't give a launch date or pricing on purpose.
+
 ## Brewery feature feedback (`/preview`)
 
 A page for brewery owners showing five features in development, each with a slot for a short vertical video and three reaction buttons. It isn't linked from the site and tells search engines not to index it; send the link directly.
@@ -61,6 +65,7 @@ The links live near the bottom of `liebation-test.html`:
 | `REMOVEDATA_SECRET` | yes | Any random string of 32+ characters (signs the confirmation links) |
 | `SUPPORT_EMAIL` | no | Where confirmed requests go. Defaults to `support@crackem.beer` |
 | `FEEDBACK_EMAIL` | no | Where `/preview` and `/liebation` feedback goes. Defaults to `aperry@crackem.beer` |
+| `MAILERLITE_API_KEY` | for `/breweries` | MailerLite API token. Without it, early access signups arrive by email instead |
 | `SITE_URL` | no | e.g. `https://crackem.us`. Defaults to the host the request came in on |
 | `TURNSTILE_SECRET_KEY` | no | Cloudflare Turnstile secret. When set, also put the site key in `TURNSTILE_SITE_KEY` near the bottom of `removedata.html` |
 

@@ -27,6 +27,11 @@
       "permanent": true
     },
     {
+      "source": "/breweries/",
+      "destination": "/breweries",
+      "permanent": true
+    },
+    {
       "source": "/preview/",
       "destination": "/preview",
       "permanent": true
