@@ -6,25 +6,26 @@
 <title>Liebation: a bluffing game for slow nights | Crackem</title>
 <meta name="description" content="A phone-based bluffing game that fills your taproom on a slow weeknight. Tell us if you'd host one.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("/fonts/space-grotesk-700.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/fonts/inter-400.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("/fonts/inter-500.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("/fonts/inter-600.woff2") format("woff2"); }
   :root {
-    --bg: #faf6ef;
-    --card: #ffffff;
-    --ink: #231a12;
-    --muted: #6b5d50;
-    --line: #e8dfd2;
-    --amber: #e08a1e;
-    --amber-dark: #b86a0c;
-    --amber-soft: #fdf0dc;
-    --yes: #2f7d4f;
-    --yes-soft: #e3f3e9;
-    --maybe: #a26a00;
-    --maybe-soft: #fbf0d6;
-    --no: #8a3b2f;
-    --no-soft: #f6e3df;
+    --bg: #FBF8F3;
+    --card: #FFFFFF;
+    --ink: #1C1A17;
+    --muted: #5B544C;
+    --line: #E8DFD1;
+    --maroon: #8F0B41;
+    --maroon-dark: #6E0832;
+    --maroon-soft: #F8E6EC;
+    --gold: #DEA91F;
+    --gold-hover: #EBB93A;
+    --dark-2: #2A2622;
+    --dark-line: #3D3832;
     --radius: 18px;
   }
   * { box-sizing: border-box; }
@@ -37,16 +38,16 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; line-height: 1.1; margin: 0; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; margin: 0; }
   .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
 
   header.top { padding: 22px 0; }
-  .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-  .brand span { color: var(--amber); }
+  .brand { display: inline-block; }
+  .brand img { display: block; height: 52px; width: auto; }
 
   .hero { padding: 28px 0 32px; }
-  .tag { display: inline-block; background: var(--amber-soft); color: var(--amber-dark); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(44px, 8vw, 76px); font-weight: 800; letter-spacing: -0.035em; }
+  .tag { display: inline-block; background: var(--maroon-soft); color: var(--maroon); font-weight: 600; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 76px); font-weight: 700; letter-spacing: -0.035em; }
   .logo-h1 img { display: block; width: min(380px, 80vw); height: auto; margin: 4px 0 10px; }
   .hero p { color: var(--muted); font-size: 20px; max-width: 52ch; margin: 18px 0 0; }
 
@@ -61,25 +62,25 @@
     aspect-ratio: 9 / 16;
     border-radius: var(--radius);
     overflow: hidden;
-    background: #2b2119;
+    background: var(--ink);
     position: relative;
   }
   .video-slot video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
   .video-placeholder {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-    color: #d9c9b5; text-align: center; padding: 20px;
+    color: #E7E1D8; text-align: center; padding: 20px;
     background:
-      radial-gradient(circle at 20% 25%, rgba(224,138,30,0.35), transparent 50%),
-      radial-gradient(circle at 85% 80%, rgba(224,138,30,0.2), transparent 45%),
-      #2b2119;
+      radial-gradient(circle at 20% 25%, rgba(143,11,65,0.55), transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(222,169,31,0.28), transparent 45%),
+      #1C1A17;
   }
   .video-placeholder .play { width: 72px; height: 72px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; }
   .video-placeholder .play::after { content: ""; border-left: 20px solid rgba(255,255,255,0.75); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
 
   section.block { margin-bottom: 56px; }
-  .eyebrow { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--amber); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
-  section.block h2 { font-size: clamp(30px, 4.5vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .eyebrow { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--maroon); font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  section.block h2 { font-size: clamp(30px, 4.5vw, 40px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 18px; }
   .prose p { margin: 0 0 16px; max-width: 62ch; }
 
   .rounds { display: grid; gap: 12px; margin: 26px 0 0; grid-template-columns: 1fr; }
@@ -91,44 +92,44 @@
 
   .benefits { display: grid; gap: 14px; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .benefits { grid-template-columns: 1fr 1fr; } }
-  .benefit { background: var(--amber-soft); border-radius: 14px; padding: 20px; }
+  .benefit { background: var(--maroon-soft); border-radius: 14px; padding: 20px; }
   .benefit h3 { font-size: 20px; margin-bottom: 6px; }
   .benefit p { margin: 0; font-size: 16px; }
 
   /* Feedback */
-  .feedback { background: var(--ink); color: #f6efe5; border-radius: var(--radius); padding: 32px 24px; margin: 0 0 24px; }
+  .feedback { background: var(--ink); color: #FBF8F3; border-radius: var(--radius); padding: 32px 24px; margin: 0 0 24px; }
   @media (min-width: 760px) { .feedback { padding: 44px; } }
-  .feedback h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
-  .feedback > form > p { color: #cbbcab; margin: 12px 0 26px; max-width: 54ch; }
+  .feedback h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 700; letter-spacing: -0.02em; }
+  .feedback > form > p { color: #CFC6B8; margin: 12px 0 26px; max-width: 54ch; }
   .q { margin-bottom: 24px; }
   .q-label { font-weight: 600; margin-bottom: 10px; }
-  .q-label .opt { font-weight: 400; color: #a8998a; font-size: 14px; }
+  .q-label .opt { font-weight: 400; color: #8C8275; font-size: 14px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips button {
     font: inherit; font-size: 15px; font-weight: 600;
     padding: 10px 16px; border-radius: 999px;
-    border: 1.5px solid #4a3d31; background: #31261d; color: #f6efe5;
+    border: 1.5px solid var(--dark-line); background: var(--dark-2); color: #FBF8F3;
     cursor: pointer; transition: all 0.15s ease;
   }
-  .chips button:hover { border-color: #8d7f72; }
-  .chips button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #1d130a; }
+  .chips button:hover { border-color: #8C8275; }
+  .chips button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .chips.host button[data-value="yes"][aria-pressed="true"] { background: #7fd6a0; border-color: #7fd6a0; }
   .chips.host button[data-value="no"][aria-pressed="true"] { background: #e8998d; border-color: #e8998d; }
 
   .fields { display: grid; gap: 14px; grid-template-columns: 1fr; }
   @media (min-width: 640px) { .fields { grid-template-columns: 1fr 1fr; } .fields .full { grid-column: 1 / -1; } }
-  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #e9dccb; }
-  label .opt { font-weight: 400; color: #a8998a; }
-  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #4a3d31; background: #31261d; color: #fff; }
-  input:focus, textarea:focus { outline: none; border-color: var(--amber); }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #E8DFD1; }
+  label .opt { font-weight: 400; color: #8C8275; }
+  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--dark-line); background: var(--dark-2); color: #fff; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
   textarea { min-height: 120px; resize: vertical; }
-  .submit { margin-top: 22px; font: inherit; font-weight: 700; font-size: 17px; background: var(--amber); color: #1d130a; border: 0; padding: 14px 28px; border-radius: 999px; cursor: pointer; }
-  .submit:hover { background: #f0992b; }
+  .submit { margin-top: 22px; font: inherit; font-weight: 700; font-size: 17px; background: var(--gold); color: var(--ink); border: 0; padding: 14px 28px; border-radius: 999px; cursor: pointer; }
+  .submit:hover { background: var(--gold-hover); }
   .submit:disabled { opacity: 0.6; cursor: wait; }
   .form-error { color: #f3a394; margin-top: 12px; font-size: 15px; min-height: 1em; }
   .thanks { display: none; text-align: center; padding: 20px 0; }
-  .thanks h2 { margin-bottom: 12px; }
-  .thanks p { color: #cbbcab; margin: 0 auto; max-width: 44ch; }
+  .thanks h2 { margin-bottom: 12px; color: var(--gold); }
+  .thanks p { color: #CFC6B8; margin: 0 auto; max-width: 44ch; }
 
   footer { color: var(--muted); font-size: 14px; padding: 20px 0 48px; }
   footer a { color: var(--muted); }
@@ -137,7 +138,7 @@
 <body>
 
 <header class="top">
-  <div class="wrap"><a class="brand" href="https://crackem.us">crack<span>em</span></a></div>
+  <div class="wrap"><a class="brand" href="https://crackem.us"><img src="/logo.png" alt="Crackem" width="1000" height="407"></a></div>
 </header>
 
 <main class="wrap">
